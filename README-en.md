@@ -190,17 +190,18 @@ This is a personal side project. Please use [GitHub Issues](https://github.com/I
 
 The following features are planned for future iterations (in no particular order). Contributions are welcome!
 
-- [ ] Multi-view support: switch between month, week, and year views
-- [ ] Task calendar integration
-    - [ ] Support the Tasks plugin
-- [ ] Internationalization (i18n)
-- [ ] Layout optimization
-- [ ] Calendar pop-out window
-    - Open the calendar as an independent floating window to check daily tasks/files, with one click back to the main window
+- [ ] Bug fixes and optimizations (ongoing)
 - [ ] Traditional Chinese almanac (老黄历) display
 - [ ] Calendar switching for specific audiences
     - [ ] Buddhist calendar display
     - [ ] Taoist calendar display
+- [ ] Multi-view support: switch between month, week, and year views
+- [ ] Multi-container calendar: main-area workspace and independent pop-out window
+    - [ ] Main-area tab workspace (side-by-side layout)
+    - [ ] Open the calendar as an independent floating window to check daily tasks/files, with one click back to the main window
+- [ ] Task calendar integration
+    - [ ] Support the Tasks plugin
+- [ ] Internationalization (i18n)
 - [ ] Mobile support
 
 ## License
