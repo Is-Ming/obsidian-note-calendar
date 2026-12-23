@@ -34,8 +34,21 @@ jobs:
           cp main.js manifest.json styles.css "$PLUGIN_ID/"
           # 创建zip包
           zip -r "${PLUGIN_ID}.zip" "$PLUGIN_ID"
-          # 创建发布版本，包含原始文件和zip包
-          gh release create "$tag" \
-            --title="$tag" \
-            --draft \
-            main.js manifest.json styles.css "${PLUGIN_ID}.zip"
+
+          # 优先使用仓库中的 release notes 文件（.github/release-notes/<tag>.md），不存在则自动生成
+          NOTES_FILE=".github/release-notes/${tag}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            echo "Using release notes from $NOTES_FILE"
+            gh release create "$tag" \
+              --title="$tag" \
+              --draft \
+              --notes-file "$NOTES_FILE" \
+              main.js manifest.json styles.css "${PLUGIN_ID}.zip"
+          else
+            echo "Release notes file $NOTES_FILE not found, using auto-generated notes"
+            gh release create "$tag" \
+              --title="$tag" \
+              --draft \
+              --generate-notes \
+              main.js manifest.json styles.css "${PLUGIN_ID}.zip"
+          fi
