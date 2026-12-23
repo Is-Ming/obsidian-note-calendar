@@ -1,138 +1,110 @@
 # Note Calendar - Obsidian Calendar Plugin
 
-**[English Version](README-en.md) | [中文版本](README.md)**
+[中文](README.md) | **English**
 
 [![GitHub release](https://img.shields.io/github/v/release/Is-Ming/obsidian-note-calendar)](https://github.com/Is-Ming/obsidian-note-calendar/releases)
 [![Downloads](https://img.shields.io/github/downloads/Is-Ming/obsidian-note-calendar/total)](https://github.com/Is-Ming/obsidian-note-calendar/releases)
 [![License](https://img.shields.io/github/license/Is-Ming/obsidian-note-calendar)](LICENSE)
 
-I'm a beginner with both Obsidian and front-end development, and this is my first time working with Obsidian. My front-end skills are still rough, so the plugin's implementation and features may have shortcomings. I hope you'll bear with me, and you're welcome to join the discussion or offer criticism and suggestions for improving the plugin.
+This plugin is listed in the [Obsidian Community Plugin marketplace](https://github.com/obsidianmd/obsidian-releases). Feedback and suggestions are welcome.
 
-## TODO LIST
-The following features are planned for future iterations (in no particular order). Contributions are welcome!
-- [ ] Multi-view support: switch between month, week, and year views
-- [x] Template support when creating notes: support Templater plugin templates
-- [ ] Task calendar integration
-    - [ ] Support Tasks plugin
-- [ ] Internationalization (i18n)
-- [ ] Layout optimization
-- [ ] Calendar pop-out window: 
-    - open the calendar as an independent floating window to check daily tasks/files, with one click back to the main window
-- [ ] Traditional Chinese almanac (老黄历) display
-- [ ] Calendar switching for specific audiences
-    - [ ] Buddhist calendar display
-    - [ ] Taoist calendar display
-- [ ] Mobile support
+A lightweight calendar plugin for Obsidian: displays Gregorian dates, the lunar calendar, solar terms, Chinese statutory holidays and workday adjustments in a monthly view, automatically associates vault notes with their creation/modification dates, and lets you create daily, weekly, monthly, quarterly, and yearly notes with one click.
 
-## Changelog
-
-### v1.4.2 — Bug Fixes (2026-09-24)
-- Removed the plugin-name heading at the top of the settings page (Obsidian already displays the plugin name)
-- Settings headings and inline styles now follow Obsidian's official DOM API guidelines
-
-### v1.4.1 — Note Cache Architecture Optimization (2026-09-24)
-- Note cache is now shared at the plugin level: multiple calendar views share the same data, no redundant rescans on view switching/recreation
-- Note creation, modification, rename, and deletion update the cache in real time even when the calendar view is closed
-
-### v1.4.0 — Templater Integration & UX Improvements (2026-09-14)
-- Optional Templater template support for all five note types (no impact if not installed)
-- Folder/template file pickers in settings, with invalid-path highlighting
-- Enhanced note list: sorted by update time, count summary, type tags, and note paths
-- Collapsible settings sections and one-click reset to defaults
-- Theme color can follow Obsidian's accent color
-
-### v1.3.1 — Internal Refactoring (2026-08-07)
-- Pure internal refactoring, no functional changes
-### v1.3.0 — Folder Filtering in Note Creation Dialog (2026-08-05)
-- Folder path input in the note creation dialog now supports type-to-filter
-- Added 📁 folder picker with lazy-loaded tree and auto-scroll
-
-### v1.2.0 — Monthly Notes & Quarterly Display (2026-07-28)
-- Added monthly note creation and configuration
-- Quarterly display in calendar header (numeric/season/custom)
-- Lunar date shown in notes list
-
-### v1.1.0 — Note Config & Inline Lunar (2026-07-24)
-- Independent title format and folder path per note type
-- lunar.js inlined into main.js, fully self-contained
-- Nav button restyling, centered title layout
-
-### v1.0.5 — Bug Fixes (2026-07-24)
-- Fixed calendar header, notes list scrolling independently
-
-### v1.0.4 — New Features (2026-07-15)
-- Added theme mode setting (Follow Obsidian / Dark / Light)
-
-### v1.0.3 — Fixes & Improvements (2026-07-08)
-- Replaced hardcoded colors with Obsidian native CSS variables
-- Fixed lunar.js path resolution
-
-## Introduction
-
-An Obsidian calendar plugin that displays Gregorian dates, lunar calendar, holidays, work-day adjustments, and solar terms. It automatically associates notes with dates and supports quick creation of daily, weekly, monthly, quarterly, and yearly notes.
+![Calendar view](assets/calendar.png)
 
 ## Features
 
-1. **Calendar View** — Monthly view with week numbers, Gregorian + lunar + festivals + work adjustments + solar terms.
+1. **Calendar View**: Monthly view showing week numbers, Gregorian dates, lunar dates, festivals, solar terms, and holiday/workday markers, with light and dark themes.
+2. **Note Association**: Automatically scans vault notes and marks them on the calendar by creation/modification date (green = new, blue = updated).
+3. **Note Creation**: Supports five note types: daily, weekly, monthly, quarterly, and yearly. Each type has its own configurable title format and save path. The dialog supports path filtering and a tree-style folder picker.
+4. **Quarterly Display**: Shows the current quarter in the calendar header, with numeric (Q1), seasonal (Spring), or custom naming and an adjustable first-quarter start month.
+5. **Appearance Customization**: Theme color can follow Obsidian's accent color or be set manually; weekend color, font, and font size are customizable, with one-click reset to defaults.
+6. **Template Support (optional)**: Integrates with Templater to auto-apply templates when creating the five note types. Not installing Templater does not affect any existing feature.
 
-2. **Note Association** — Automatically scans vault notes and marks them on the calendar by creation/modification date (green = new, blue = updated).
+## Installation
 
-3. **Note Creation** — Supports five note types: daily, weekly, monthly, quarterly, yearly. Each type has its own configurable title format and folder path. The dialog's folder path field supports filtering and a 📁 tree picker.
+### Method 1: Manual Installation
 
-4. **Quarterly Display** — Shows the current quarter in the calendar header. Supports numeric (Q1), seasonal (Spring), or custom naming with adjustable start month.
+1. **Download the plugin**: Download the latest `note-calendar.zip` from [Releases](https://github.com/Is-Ming/obsidian-note-calendar/releases).
+2. **Copy to the plugins folder**: Unzip `note-calendar.zip` and place the `note-calendar` folder under your vault's `.obsidian/plugins/` directory. The final structure should be:
 
-5. **Color Reset** — Theme color and weekend color are customizable and can be reset to defaults with one click.
+   ```
+   .obsidian/plugins/note-calendar/
+   ├── main.js
+   ├── manifest.json
+   └── styles.css
+   ```
 
-6. **Template Support (optional)** — Integrates with the Templater plugin to auto-apply templates when creating notes. Not installing Templater does not affect any existing feature.
+   Alternatively, download `main.js`, `manifest.json`, and `styles.css` from the Release and put them in that folder directly.
+3. **Enable the plugin**: Open the plugin list in Obsidian settings, find and enable "Note Calendar".
+
+### Method 2: Install from the Community Plugin Marketplace
+
+1. **Open the marketplace**: Go to Obsidian settings and open the Community Plugin marketplace.
+2. **Search**: Search for "Note Calendar".
+3. **Install and enable**: Click "Install", then click "Enable" once installation completes.
+
+## Quick Start
+
+- After enabling, the calendar opens automatically in the right sidebar. You can also run the command "Toggle calendar view" (切换日历视图) from the command palette to show/hide it.
+- Click `‹‹` `‹` `›` `››` to navigate between months/years, click `今` (Today) to jump back to today, and click any date to view its notes.
+- The `+`, `周`, `月`, `季`, `年` buttons at the top of the note list create daily, weekly, monthly, quarterly, and yearly notes respectively. You can edit the title and save path in the dialog.
+- Click a note title to open the corresponding file. The calendar refreshes automatically when notes are created, modified, renamed, or deleted.
+- Run the command "Rescan notes" (重新扫描笔记) from the command palette to manually rebuild the note cache when needed (normally the cache is maintained automatically via file events).
+
+![Create note dialog](assets/create-dialog.png)
 
 ## Plugin Settings
 
+Settings are grouped, and each group can be collapsed/expanded by clicking its heading. A "Reset to defaults" button at the bottom resets all settings.
+
+![Settings panel](assets/settings-overview.png)
+
 ### Appearance
+
 - **Theme Mode**: Follow Obsidian / Dark / Light
 - **Week Start Day**: Sunday or Monday
-- **Weekend Color / Theme Color**: Customizable, click ⟳ to reset
-- **Font / Font Size**: 11 font options, size 10-20px
+- **Weekend Color**: Color used for Saturday and Sunday; click the ⟳ button to reset
+- **Follow Obsidian Accent Color**: When enabled, the theme color follows Obsidian's accent color in real time (Settings → Appearance → Accent color), and the Theme Color option below is hidden
+- **Theme Color**: Color for today, selected state, and holidays; click the ⟳ button to reset
+- **Font**: Default, Microsoft YaHei, SimSun, SimHei, Arial, Helvetica, Verdana, Tahoma, Segoe UI (9 options)
+- **Font Size**: 10–20px
 
 ### Display
-- Solar holidays, work adjustments, lunar dates, lunar holidays, solar terms — each with an independent toggle
+
+- **Show solar holidays / Show workday adjustments / Show lunar dates / Show lunar festivals / Show solar terms / Show quarter**: independent toggles
 
 ### Quarterly Display
-- **Quarter Mode**: Numeric (Q1) / Seasonal (Spring) / Custom naming
-- **Start Month**: Set which month the first quarter begins (seasonal/custom mode only)
-- **Custom Quarter Names**: Comma-separated 4 names, auto-padded if incomplete
+
+- **Quarter Mode**: Numeric (Q1) / Seasons (Spring) / Custom naming
+- **First Quarter Start Month**: Set which month the first quarter begins (seasonal or custom mode only)
+- **Custom Quarter Names**: Comma-separated, exactly 4 names; missing names are auto-padded with a notice
 
 ### Note Type Settings (Daily / Weekly / Monthly / Quarterly / Yearly)
-- Each type has its own **title format** (supports YYYY / MM / DD / {week} / {quarter}, etc.)
-- Each type has its own **default folder path**, with a 📁 button next to it to pick a folder in a dialog and auto-fill
-- Each type has its own **template file** (requires the Templater plugin, see "Template Support" below), with a button to pick a file in a dialog. The input border turns red when the path is invalid
+
+- **Title Format**: Configurable per type; supported variables:
+  - Daily: `YYYY`, `MM`, `DD`
+  - Weekly: `YYYY`, `{week}`
+  - Monthly: `YYYY`, `MM`
+  - Quarterly: `YYYY`, `{quarter}`
+  - Yearly: `YYYY`
+- **Default Folder Path**: Configurable per type; the input supports filtering, and the 📁 button opens a folder picker to auto-fill
+- **Template File**: Configurable per type (requires Templater, see "Template Support" below); click the button to pick a file. The input border turns red when the path is invalid
 
 ### Note Scanning
-- **Scan Directory**: Limit scanning to a subdirectory (leave blank for whole vault). Independent from note creation paths. Supports 📁 folder picker.
-- **Scan Now**: Manually trigger a re-scan.
 
-## Usage
+- **Scan Directory**: Limit scanning to notes under a specific folder (leave blank for the whole vault). Independent from note creation paths. Supports the 📁 folder picker.
+- **Manual Scan**: Click the "Scan" (扫描) button to rescan all notes immediately.
 
-### Basic Operations
-- Use `‹‹` `‹` `›` `››` to navigate between months/years
-- Click **Today** to jump back to current date
-- Click any date to view its notes
+## Template Support (Templater, optional)
 
-### Create Notes
-Buttons on the note list header: `[+ 周 月 季 年]` — click to create daily, weekly, monthly, quarterly, or yearly notes. Title and path are editable in the dialog; the folder path field supports type-to-filter and a 📁 tree picker.
-
-### Note Management
-- Auto-refresh on file create/modify/rename/delete
-- Click a note title to open the corresponding file
-
-### Template Support (Templater, optional)
-
-This plugin optionally integrates with Templater: templates are auto-applied when creating daily/weekly/monthly/quarterly/yearly notes. **Not installing Templater does not affect any existing feature.**
+This plugin optionally integrates with Templater: templates are auto-applied when creating daily, weekly, monthly, quarterly, and yearly notes. **Not installing Templater does not affect any existing feature.**
 
 **Prerequisite**: Install and enable the [Templater](https://github.com/SilentVoid13/Templater) community plugin.
 
 **Setup**:
 
-1. Create a template file using Templater syntax (a regular .md file; it does not need to live inside Templater's template folder), e.g. `templates/daily.md`:
+1. Create a template file using Templater syntax (a regular `.md` file; it does not need to live inside Templater's template folder), e.g. `templates/daily.md`:
 
    ```markdown
    ---
@@ -144,40 +116,93 @@ This plugin optionally integrates with Templater: templates are auto-applied whe
    ```
 
 2. Open this plugin's settings → Daily Note Settings → **Template File**, and enter the file path (or click the button next to it to pick the file in a dialog)
-3. Click `+` on the calendar's note list to create a note — its content will be the rendered template
+3. Click the corresponding note type button in the note list (`+` for daily, `周`/`月`/`季`/`年` for weekly/monthly/quarterly/yearly) — the note content will be the rendered template
 
-**Behavior notes**:
+![Templater template file setting](assets/templater-setting.png)
+
+**Behavior Notes**:
+
 - Leaving the template path blank = create an empty note (default behavior, same as when Templater is not installed)
 - `<% tp.file.title %>` is replaced with the final title confirmed in the creation dialog
 - If the template file is missing or rendering fails: an empty note is kept and a notice is shown; the creation flow is never interrupted
 - If you enable Templater's "Folder Templates" pointing at the same folder, this plugin automatically skips its own template application to avoid duplicated content (recommended to configure only one side)
 
-## Installation Guide
+## FAQ
 
-### Method 1: Manual Installation
-1. **Download Plugin**：Download the latest version of the plugin zip file note-calendar.zip from the [releases page](https://github.com/Is-Ming/obsidian-note-calendar/releases).
+**Q: Why is there no "休 / 班" marker for a certain year, and why don't weekend colors follow workday adjustments?**
+Statutory holiday and workday adjustment data comes from the bundled `lunar-javascript` library. It is not fetched online and updates with plugin releases each year. If a year has no holiday markers, the data in your plugin version does not cover that year yet — upgrade to a newer plugin version.
 
-2. **Install Plugin**：Unzip the plugin zip file note-calendar.zip, the unzipped folder name is note-calendar, put it into Obsidian's plugin directory.
+![2027 Spring Festival holiday and workday markers](assets/calendar-2027.png)
 
-3. **Enable Plugin**：Open settings in Obsidian, find the plugin list, and enable the "Note Calendar" plugin.
+**Q: Why do weekend colors change?**
+Weekend colors follow workday adjustments: a weekend that is a workday shows the regular weekday color, and a weekday that is a holiday shows the weekend color.
 
-### Method 2: Install using Obsidian Community Plugin Market (under review, not yet available)
+**Q: The calendar doesn't show up after enabling / I want to hide it temporarily.**
+The calendar opens automatically in the right sidebar when the plugin is enabled. Afterwards, run the command "Toggle calendar view" (切换日历视图) from the command palette to show or hide it.
 
-1. **Open Obsidian Community Plugin Market**：Open settings in Obsidian, find the Community Plugin Market.
+**Q: My notes don't appear on the calendar.**
+Check Settings → Note Scanning → Scan Directory to see whether the scope is restricted (leave blank for the whole vault), then click "Scan" or run the command "Rescan notes" (重新扫描笔记).
 
-2. **Search Plugin**：Search for "Note Calendar" plugin in the plugin market.
+**Q: I also use Templater's Folder Templates and content is duplicated.**
+Configure templates in only one place: either Templater's Folder Templates or this plugin's template file setting. This plugin automatically skips its own template when it detects Folder Templates targeting the save folder.
 
-3. **Install Plugin**：Click the "Install" button in the plugin list to confirm installation.
+## Compatibility
 
-4. **Enable Plugin**：Open settings in Obsidian, find the plugin list, and enable the "Note Calendar" plugin.
+- Minimum Obsidian version: 1.5.8
+- Desktop only (`isDesktopOnly: true`)
+
+## Changelog
+
+### v1.4.3 — 2027 Holiday Data & Documentation Improvements (2026-12-23)
+
+- Upgraded `lunar-javascript` to 1.7.9, adding 2027 statutory holiday and workday adjustment data
+- Removed the redundant `lunar.js` copy from the repository (the build now uses the npm package directly and inlines it into `main.js`)
+- Rewrote the READMEs (Chinese & English) with screenshots, FAQ, and build instructions; full changelog moved to [CHANGELOG.md](CHANGELOG.md)
+
+### v1.4.2 — Bug Fixes (2026-09-24)
+
+- Removed the plugin-name heading at the top of the settings page (Obsidian already displays the plugin name)
+- Settings headings and inline styles now follow Obsidian's official DOM API guidelines
+
+See [CHANGELOG.md](CHANGELOG.md) for the full history, and [Releases](https://github.com/Is-Ming/obsidian-note-calendar/releases) for releases.
+
+## Development & Build
+
+```bash
+npm install
+npm run dev    # watch source and build for development
+npm run build  # type check + production build, outputs main.js
+```
+
+- Source code lives in `src/`; build configuration is in `esbuild.config.mjs`.
+- Lunar and holiday data is imported via the npm package `lunar-javascript` and bundled into `main.js` by esbuild, so the plugin is fully self-contained.
+
+## Dependencies & Credits
+
+- [lunar-javascript](https://github.com/6tail/lunar-javascript) (MIT): lunar calendar, solar terms, festivals, and statutory holiday data; docs at [6tail.cn](https://6tail.cn/calendar/api.html)
+- [Templater](https://github.com/SilentVoid13/Templater) (optional): note template rendering
 
 ## Feedback
-- **Issue Feedback**：If you encounter any problems during use, please submit an issue report in [GitHub Issues](https://github.com/Is-Ming/obsidian-note-calendar/issues).
 
-- **Feature Suggestions**：If you have any feature suggestions or improvement ideas, please submit suggestions in [GitHub Issues](https://github.com/Is-Ming/obsidian-note-calendar/issues).
+This is a personal side project. Please use [GitHub Issues](https://github.com/Is-Ming/obsidian-note-calendar/issues) to report problems or suggest features.
 
-## Dependencies
-### 1. lunar Component
-lunar is a tool for Gregorian calendar (solar calendar), lunar calendar (lunar calendar, traditional Chinese calendar), Buddhist calendar and Taoist calendar without third-party dependencies.
-GitHub URL: https://github.com/6tail/lunar-javascript
-Documentation URL: https://6tail.cn/calendar/api.html
+## TODO List
+
+The following features are planned for future iterations (in no particular order). Contributions are welcome!
+
+- [ ] Multi-view support: switch between month, week, and year views
+- [ ] Task calendar integration
+    - [ ] Support the Tasks plugin
+- [ ] Internationalization (i18n)
+- [ ] Layout optimization
+- [ ] Calendar pop-out window
+    - Open the calendar as an independent floating window to check daily tasks/files, with one click back to the main window
+- [ ] Traditional Chinese almanac (老黄历) display
+- [ ] Calendar switching for specific audiences
+    - [ ] Buddhist calendar display
+    - [ ] Taoist calendar display
+- [ ] Mobile support
+
+## License
+
+[MIT](LICENSE) © Ming
